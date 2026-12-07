@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ReleaseContractTest {
     @Test void descriptorExposesPublicFullNameVersionWithOptionalDependencies() throws Exception {
         var descriptor = YamlConfiguration.loadConfiguration(new InputStreamReader(getClass().getResourceAsStream("/plugin.yml"), StandardCharsets.UTF_8));
-        assertEquals("1.1.0", descriptor.getString("version"));
+        assertEquals("1.1.1", descriptor.getString("version"));
         assertEquals("26.2", descriptor.getString("api-version"));
         assertTrue(descriptor.getStringList("commands.adgodapple.aliases").contains("abyssaldominiongodapple"));
         assertFalse(descriptor.contains("commands.adgodapple.permission"));

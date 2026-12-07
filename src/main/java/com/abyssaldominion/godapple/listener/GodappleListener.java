@@ -1,11 +1,10 @@
 package com.abyssaldominion.godapple.listener;
 
 import com.abyssaldominion.godapple.AbyssalDominionGodapple;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.potion.PotionEffect;
@@ -19,9 +18,9 @@ public class GodappleListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerItemConsume(PlayerItemConsumeEvent event) {
-        if (!event.getItem().getType().equals(Material.ENCHANTED_GOLDEN_APPLE)) {
+        if (event.isCancelled() || event.getItem().getType() != Material.ENCHANTED_GOLDEN_APPLE) {
             return;
         }
 
@@ -33,6 +32,11 @@ public class GodappleListener implements Listener {
 
         // Wait 1 tick for vanilla effects to apply, then modify Regeneration
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            // Respect the final result if another listener cancelled after this handler.
+            if (event.isCancelled()) {
+                return;
+            }
+
             // Remove vanilla Regeneration II
             PotionEffect existingRegen = player.getPotionEffect(PotionEffectType.REGENERATION);
             if (existingRegen != null) {

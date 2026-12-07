@@ -1,12 +1,13 @@
 name: AbyssalDominionGodapple
-version: '1.1.0'
+version: '1.1.1'
 main: com.abyssaldominion.godapple.AbyssalDominionGodapple
 api-version: '26.2'
+description: DavGodapple customizes regeneration from enchanted golden apples.
 softdepend: [PlaceholderAPI, AbyssalDominionFoodEffects]
 
 commands:
   adgodapple:
-    description: Main command for AbyssalDominionGodapple
+    description: Manage DavGodapple
     usage: /<command> <reload|version>
     aliases: [abyssaldominiongodapple]
 
