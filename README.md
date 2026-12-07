@@ -1,5 +1,7 @@
 # DavGodapple
 
+<img src="assets/dav-godapple-icon.webp" width="96" height="96" alt="DavGodapple icon">
+
 Tune the Regeneration effect from enchanted golden apples without changing other vanilla apple effects.
 
 | Build detail | Value |
